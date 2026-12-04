@@ -2,12 +2,12 @@
 
 ![Preview](preview/preview.jpg)
 
-A fullscreen dual-boot GRUB theme: the left hand lights up with **your Linux distribution's logo**, the right hand holds the **Windows** logo. Based on the original *WinTux* artwork by [AlexanderKh](https://github.com/AlexanderKh/wintux-dualboot-fullscreen-grub-theme).
+A fullscreen dual-boot GRUB theme: the left hand lights up with the **Tux penguin** for any Linux distribution, the right hand holds the **Windows** logo. Based on the original *WinTux* artwork by [AlexanderKh](https://github.com/AlexanderKh/wintux-dualboot-fullscreen-grub-theme).
 
 ## Features
 
 - 🖥️ Fullscreen 1920×1080 GRUB theme (one image per menu entry)
-- 🐧 **44+ Linux distributions** recognized automatically by GRUB class
+- 🐧 **One Tux icon for every Linux distribution** — no distro-specific logos needed
 - 🪟 Windows entry with its own fullscreen artwork
 - ⚙️ UEFI firmware settings, Restart and Shutdown icons
 - 🌍 **French / English installer** — auto-detects your system language
@@ -17,8 +17,8 @@ A fullscreen dual-boot GRUB theme: the left hand lights up with **your Linux dis
 
 ## Screenshots
 
-### One icon per distribution
-![Distributions](preview/distros.jpg)
+### Linux entries use the Tux penguin
+![Linux entries](preview/linux.jpg)
 
 ### UEFI, Restart and Shutdown entries
 ![Extras](preview/extras.jpg)
@@ -26,11 +26,9 @@ A fullscreen dual-boot GRUB theme: the left hand lights up with **your Linux dis
 ### Background
 ![Background](preview/background.jpg)
 
-## Supported distributions
+## Distribution support
 
-Antergos, Arch Linux (+`arch`), ArcoLinux, Archcraft, Artix, Alpine Linux (+`alpine`), Chakra, Debian, Deepin, Devuan, elementary OS, EndeavourOS, Fedora, Gentoo, Haiku, KaOS, Kali Linux, Korora, Kubuntu, Linux Mint, Lubuntu, Mageia, Manjaro (+aliases), MX Linux, NixOS, Nobara, openSUSE, Parrot OS, Pop!_OS (+`pop`), Regolith, siduction, Solus, SteamOS, SystemRescueCD, Ubuntu, Ubuntu DDE, Void Linux, Xubuntu, Zorin OS, 4MLinux, Android, FreeBSD, macOS — plus a generic **Linux** icon (Tux) for any other distribution.
-
-GRUB picks the icon from the entry's `--class` automatically, so most distros work out of the box.
+Every Linux distribution uses the same generic **Tux** icon (`--class gnu-linux`), whether it is Ubuntu, Debian, Arch, Fedora, Kali, Mint, Manjaro or any other. Windows entries use the Windows logo. GRUB picks the icon from the entry's `--class` automatically, so it works out of the box on any distro.
 
 ## Requirements
 
@@ -80,14 +78,13 @@ Restores the patched files from backups and removes the theme.
 
 ## How it works
 
-The theme exploits the GRUB `boot_menu` fullscreen trick: every menu item draws a 1920×1080 icon (`icons/<class>.png`), while the item title is drawn small in the corner. GRUB resolves the icon from the entry classes in order (`--class ubuntu --class gnu-linux --class os` → `icons/ubuntu.png`), which is why per-distribution icons work automatically.
+The theme exploits the GRUB `boot_menu` fullscreen trick: every menu item draws a 1920×1080 icon (`icons/<class>.png`), while the item title is drawn small in the corner. GRUB resolves the icon from the entry classes in order (`--class ubuntu --class gnu-linux --class os` → `icons/gnu-linux.png`), so all Linux entries share the same Tux artwork.
 
 ## Credits
 
 - **WinTux artwork**: [AlexanderKh](https://github.com/AlexanderKh/wintux-dualboot-fullscreen-grub-theme) — original fullscreen dualboot theme (upstream license: unspecified)
-- **Distribution logos**: [grub2-themes](https://github.com/vinceliuice/grub2-themes) by vinceliuice (GPL-3.0)
+- **Tux the penguin**: created by Larry Ewing, freely usable
 - **Fonts**: DejaVu Sans, Cousine, Terminus (see their respective licenses)
-- All distribution logos are trademarks of their respective owners, used here for identification purposes only.
 
 ## License
 
@@ -99,9 +96,9 @@ This project is licensed under the **GNU General Public License v3.0** — see [
 
 ## 🇫🇷 Version française
 
-Thème GRUB plein écran pour dual-boot : la main gauche s'allume avec le logo de **votre distribution Linux**, la main droite tient le logo **Windows**.
+Thème GRUB plein écran pour dual-boot : la main gauche s'allume avec le **manchot Tux** pour toutes les distributions Linux, la main droite tient le logo **Windows**.
 
-- **44+ distributions** reconnues automatiquement
+- **Un seul logo Tux** pour toutes les distributions Linux (Ubuntu, Debian, Arch, Fedora, Kali, Mint…)
 - Entrées UEFI, Redémarrer et Éteindre avec leurs icônes
 - **Installeur français/anglais** (détection automatique de la langue du système)
 - Compte à rebours personnalisable, désinstallation complète fournie
