@@ -34,14 +34,14 @@ Uninstall with: sudo ./uninstall.sh
 EOF
 }
 
-for arg in "$@"; do
-  case "$arg" in
-    --lang)      shift; LANG_CODE="${1:-}";;
-    --lang=*)    LANG_CODE="${arg#*=}";;
-    --power)     POWER_MODE="yes";;
-    --no-power)  POWER_MODE="no";;
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --lang)      LANG_CODE="${2:-}"; shift 2;;
+    --lang=*)    LANG_CODE="${1#*=}"; shift;;
+    --power)     POWER_MODE="yes"; shift;;
+    --no-power)  POWER_MODE="no"; shift;;
     -h|--help)   usage; exit 0;;
-    *) echo "Unknown option: $arg"; usage; exit 1;;
+    *) echo "Unknown option: $1"; usage; exit 1;;
   esac
 done
 
